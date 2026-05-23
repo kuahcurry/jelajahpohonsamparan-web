@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Digital Padukuhan Samparan - Caturharjo, Pandak, Bantul</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-map-marked-alt me-2"></i>
+                Padukuhan Samparan
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#map">Peta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#facilities">Fasilitas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container text-center text-white">
+                <h1 class="display-4 fw-bold mb-4">Selamat Datang di Padukuhan Samparan</h1>
+                <p class="lead mb-4">Desa yang indah di Caturharjo, Pandak, Bantul, Yogyakarta</p>
+                <p class="mb-4">Jelajahi keindahan dan potensi desa kami melalui peta digital interaktif</p>
+                <a href="#map" class="btn btn-light btn-lg">
+                    <i class="fas fa-map me-2"></i>Lihat Peta
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="text-center mb-4">Peta Digital Padukuhan Samparan</h2>
+                    <div class="map-controls mb-3">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary" onclick="toggleLayer('residential')">
+                                <i class="fas fa-home"></i> Pemukiman
+                            </button>
+                            <button type="button" class="btn btn-outline-success" onclick="toggleLayer('facilities')">
+                                <i class="fas fa-building"></i> Fasilitas
+                            </button>
+                            <button type="button" class="btn btn-outline-info" onclick="toggleLayer('agriculture')">
+                                <i class="fas fa-seedling"></i> Pertanian
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" onclick="toggleLayer('tourism')">
+                                <i class="fas fa-camera"></i> Wisata
+                            </button>
+                        </div>
+                        <div class="btn-group ms-2" role="group">
+                            <button type="button" class="btn btn-outline-rt01 btn-sm" onclick="toggleRTLayer('rt01')">
+                                <i class="fas fa-map-pin"></i> RT 01
+                            </button>
+                            <button type="button" class="btn btn-outline-rt02 btn-sm" onclick="toggleRTLayer('rt02')">
+                                <i class="fas fa-map-pin"></i> RT 02
+                            </button>
+                            <button type="button" class="btn btn-outline-rt03 btn-sm" onclick="toggleRTLayer('rt03')">
+                                <i class="fas fa-map-pin"></i> RT 03
+                            </button>
+                            <button type="button" class="btn btn-outline-rt04 btn-sm" onclick="toggleRTLayer('rt04')">
+                                <i class="fas fa-map-pin"></i> RT 04
+                            </button>
+                        </div>
+                    </div>
+                    <div id="mapContainer" class="map-container">
+                        <!-- Map will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="text-center mb-5">Tentang Padukuhan Samparan</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-info-circle text-primary me-2"></i>Profil Desa
+                            </h4>
+                            <p class="card-text">
+                                Padukuhan Samparan adalah salah satu dusun di Desa Caturharjo, Kecamatan Pandak, 
+                                Kabupaten Bantul, Provinsi Daerah Istimewa Yogyakarta. Desa ini memiliki potensi 
+                                alam yang indah dan masyarakat yang ramah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-users text-success me-2"></i>Demografi
+                            </h4>
+                            <ul class="list-unstyled">
+                                <li><strong>Jumlah Penduduk:</strong> <span id="population">Loading...</span></li>
+                                <li><strong>Jumlah KK:</strong> <span id="households">Loading...</span></li>
+                                <li><strong>Luas Wilayah:</strong> <span id="area">Loading...</span></li>
+                                <li><strong>Mata Pencaharian:</strong> Pertanian, Peternakan, Perdagangan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Fasilitas & Infrastruktur</h2>
+            <div class="row" id="facilitiesGrid">
+                <!-- Facilities will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Galeri Foto</h2>
+            <div class="row" id="galleryGrid">
+                <!-- Gallery will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Informasi Kontak</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Kontak Perangkat Desa</h4>
+                            <div class="contact-info">
+                                <p><i class="fas fa-user text-primary me-2"></i><strong>Kepala Dusun:</strong> <span id="headName">Loading...</span></p>
+                                <p><i class="fas fa-phone text-primary me-2"></i><strong>Telepon:</strong> <span id="phoneNumber">Loading...</span></p>
+                                <p><i class="fas fa-envelope text-primary me-2"></i><strong>Email:</strong> <span id="emailAddress">Loading...</span></p>
+                                <p><i class="fas fa-map-marker-alt text-primary me-2"></i><strong>Alamat:</strong> Caturharjo, Pandak, Bantul, DIY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Lokasi</h4>
+                            <div id="miniMap" class="mini-map"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Peta Digital Padukuhan Samparan. Dibuat dengan ❤️ untuk kemajuan desa.</p>
+            <p>KKN Reguler 145 VI.A.II Universitas Ahmad Dahlan - SamperinSamparan</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

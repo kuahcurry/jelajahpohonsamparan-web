@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+public/
+optimize-production.ps1
+.env
+.env.hosting
+.env.production
+composer-php82.json
+debug-tree.php
+Dockerfile
